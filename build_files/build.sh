@@ -10,7 +10,15 @@ set -ouex pipefail
 # https://mirrors.rpmfusion.org/mirrorlist?path=free/fedora/updates/43/x86_64/repoview/index.html&protocol=https&redirect=1
 
 # this installs a package from fedora repos
-dnf5 install -y wireshark
+dnf install -y wireshark
+dnf install -y clamav clamav-freshclam clamav-update clamd
+dnf install -y rkhunter
+# dnf install -y ufw ufw-kde
+dnf remove -y nfs-utils
+dnf remove -y rpcbind
+dnf remove -y telnet
+dnf remove -y ftp
+dnf remove -y rsh-server
 
 # Use a COPR Example:
 #
